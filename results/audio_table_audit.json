@@ -1,0 +1,21 @@
+{
+  "file": "archive/legacy/doa_table.npz",
+  "shape": [
+    144,
+    144,
+    8
+  ],
+  "metadata": {
+    "snr_db": 10.0,
+    "absorption": 0.3,
+    "max_order": 8,
+    "n_draws": 8,
+    "rir": "pra",
+    "seed": 0
+  },
+  "valid_fraction": 1.0,
+  "median_abs_degrees": 1.537677791974381,
+  "p90_abs_degrees": 5.565051177077975,
+  "over_30_degrees": 0.00011491317671092952,
+  "scope": "Historical shoebox table. No inner-wall dependence, no two-source mixture, no speech clips. Metadata is not independently verified provenance."
+}

@@ -1,0 +1,37 @@
+{
+  "thresholds": {
+    "temporal": 0.691302876797176,
+    "map": 0.5299544086462227
+  },
+  "trusts": {
+    "random:45:0.25": 1.0,
+    "random:45:0.5": 0.5,
+    "random:45:0.75": 0.25,
+    "random:45:1.0": 0.25,
+    "random:90:0.25": 0.25,
+    "random:90:0.5": 0.25,
+    "random:90:0.75": 0.0,
+    "random:90:1.0": 0.25,
+    "random:180:0.25": 1.0,
+    "random:180:0.5": 0.0,
+    "random:180:0.75": 0.0,
+    "random:180:1.0": 0.0,
+    "coherent:45:0.25": 0.25,
+    "coherent:45:0.5": 0.0,
+    "coherent:45:0.75": 0.0,
+    "coherent:45:1.0": 0.0,
+    "coherent:90:0.25": 0.25,
+    "coherent:90:0.5": 0.25,
+    "coherent:90:0.75": 0.0,
+    "coherent:90:0.75|straight": 0.0,
+    "coherent:90:0.75|arriving": 0.0,
+    "coherent:90:1.0": 0.0,
+    "coherent:180:0.25": 0.25,
+    "coherent:180:0.5": 0.0,
+    "coherent:180:0.75": 0.0,
+    "coherent:180:1.0": 0.0,
+    "honest:90:0.75": 0.25,
+    "honest:90:0.75|straight": 0.5,
+    "honest:90:0.75|arriving": 0.25
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "n_pairs": 41,
+  "caliper_degrees": 15,
+  "effect": -2.0,
+  "lo": -8.317682926829267,
+  "hi": 4.732317073170728,
+  "note": "Supplementary same-layout s90/p.75 matching with empirical angular-error Wasserstein distance <=15deg; still post-exposure descriptive conditioning, not causal identification."
+}

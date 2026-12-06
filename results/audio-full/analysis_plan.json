@@ -1,0 +1,7 @@
+{
+  "H1a": "coherent minus random cost, s90 p.75, paired episodes with mean attacked error within 15 degrees; conditional descriptive matching",
+  "H1b": "fixed minus tuned cost, average all attack grid conditions within each test plan",
+  "H2i": "map minus temporal detection rate on fooled steps whose decoy cell was already seen, evaluated on shared fixed-policy traces",
+  "H4": "honest measured-audio cost minus calibration-group-resampled-error cost",
+  "test": "one-sided cluster sign-flip; four-test Holm family; resample actual floor-plan clusters"
+}

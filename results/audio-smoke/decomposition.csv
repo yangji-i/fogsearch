@@ -1,0 +1,17 @@
+seed,plan_id,attack,order,total,estimation,walls,trust,remaining
+71000,81c611f35bff,honest,perception_first,2,0,0,0,2
+71000,81c611f35bff,honest,trust_first,2,0,0,0,2
+71001,dec0dcf85d5c,honest,perception_first,6,-4,8,-2,4
+71001,dec0dcf85d5c,honest,trust_first,6,-2,6,-2,4
+71002,7b340483df52,honest,perception_first,4,0,4,0,0
+71002,7b340483df52,honest,trust_first,4,0,4,0,0
+71003,a26ade11a2bd,honest,perception_first,1,-2,2,0,1
+71003,a26ade11a2bd,honest,trust_first,1,-2,2,0,1
+71000,81c611f35bff,coherent,perception_first,31,0,0,0,31
+71000,81c611f35bff,coherent,trust_first,31,0,0,0,31
+71001,dec0dcf85d5c,coherent,perception_first,25,18,-10,12,5
+71001,dec0dcf85d5c,coherent,trust_first,25,20,0,0,5
+71002,7b340483df52,coherent,perception_first,10,2,4,0,4
+71002,7b340483df52,coherent,trust_first,10,4,2,0,4
+71003,a26ade11a2bd,coherent,perception_first,9,-2,6,0,5
+71003,a26ade11a2bd,coherent,trust_first,9,0,4,0,5

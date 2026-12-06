@@ -1,0 +1,9 @@
+sensor,attack,strength,probability,selected_trust,trust_0,trust_0.25,trust_0.5,trust_1
+bearing,random,90,0.5,0.25,21.25,20.5,21.0,21.0
+bearing,random,90,1.0,0.0,21.25,38.0,31.75,22.25
+bearing,coherent,90,0.5,0.0,21.25,31.5,45.75,45.75
+bearing,coherent,90,1.0,0.0,21.25,52.5,52.5,52.5
+range,random,90,0.5,0.0,21.25,26.75,30.75,27.0
+range,random,90,1.0,0.25,21.25,16.25,27.75,40.25
+range,coherent,90,0.5,0.0,21.25,30.0,31.0,27.0
+range,coherent,90,1.0,0.0,21.25,35.25,34.75,51.0

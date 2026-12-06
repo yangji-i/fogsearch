@@ -1,0 +1,5 @@
+test,n,clusters,effect,lo,hi,p,note,holm_p
+H1a,2,2,-20.0,-46.0,6.0,,"Same seed,s90,p.75; episode mean attacked error within 15deg. Descriptive post-exposure matching, not causal identification.",
+H1b,4,4,2.75,0.0,7.5,,Grid-average paired fixed minus held-out tuned cost.,
+H2i,3,3,0.005482456140350885,-0.42105263157894735,0.25,,"Map minus time recall on shared fixed-policy fooled steps with already-seen decoy; nominal tuning FAR 5%, actual FAR also reported.",
+H4,4,4,0.5,-1.0,2.0,,Actual honest audio minus calibration-group error resampling; preserves current-path energy missingness.,

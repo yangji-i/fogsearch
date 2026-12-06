@@ -1,0 +1,8 @@
+attack,s,p,input_mode,selected_trust,mean_0.0,mean_0.25,mean_0.5,mean_1.0
+random,90,0.75,estimated,0.25,35.5,27.75,27.75,27.75
+coherent,90,0.75,estimated,0.25,35.5,22.5,22.5,22.5
+coherent,90,0.75,straight,0.25,35.5,28.5,31.75,31.75
+coherent,90,0.75,arriving,0.25,35.5,19.25,19.75,19.75
+honest,90,0.75,estimated,0.25,35.5,13.5,13.5,14.5
+honest,90,0.75,straight,0.25,35.5,12.25,12.25,12.25
+honest,90,0.75,arriving,1.0,35.5,13.75,13.75,13.25

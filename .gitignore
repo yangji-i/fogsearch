@@ -1,6 +1,13 @@
 .venv/
+.venv-project/
 __pycache__/
 *.pyc
 .env
 .DS_Store
 .ipynb_checkpoints/
+data/rir_cache/
+
+# Large regenerable outputs: GitHub rejects files >100 MB.
+# The compressed results/*/steps.csv.gz is committed instead; tools read either form.
+results/**/steps.csv
+results/**/shards/

@@ -290,7 +290,7 @@ if __name__ == "__main__":
     # ---- 2. check: undefended runs reproduce Step 2 exactly
     if SENSOR is None:
         hers = {(r["attack"], int(r["s"]), float(r["p"])): float(r["T_fused"])
-                for r in csv.DictReader(open("step2_results_hers.csv"))}
+                for r in csv.DictReader(open("step2_results.csv"))}
         mism = [k for k, v in hers.items() if abs(get(tag="attack", attack=k[0], s=k[1], p=k[2],
                                                         trust=1.0)[0].mean() - v) > 1e-9]
         print("reproduces step2 T_fused for all 24 conditions:", not mism, mism or "")

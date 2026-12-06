@@ -1,0 +1,7 @@
+attack,policy,episodes,recall,precision,honest_fpr,fooled_rate,detected_delay_count,mean_observed_delay,censored,caution
+random,temporal,2400,0.2952425923739818,0.5312610635134178,0.27633136094674554,0.7356278585074972,1723,6.128845037724899,544,Mean detected delay excludes censored episodes; not an unbiased mean delay.
+random,map,2400,0.41045915371667907,0.8463276836158192,0.09090909090909091,0.7441813044364822,1626,5.530135301353013,632,Mean detected delay excludes censored episodes; not an unbiased mean delay.
+random,both,2400,0.5887347367499671,0.6584756963140633,0.33292343007050335,0.7399766824276184,1969,3.4266124936515996,292,Mean detected delay excludes censored episodes; not an unbiased mean delay.
+coherent,temporal,2400,0.16168889938220596,0.4291832045122206,0.21893447461629278,0.7071541864930294,1615,7.656346749226006,477,Mean detected delay excludes censored episodes; not an unbiased mean delay.
+coherent,map,2400,0.4262534850770145,0.8448229006250566,0.07942469037155414,0.6955208697587183,1519,5.326530612244898,558,Mean detected delay excludes censored episodes; not an unbiased mean delay.
+coherent,both,2400,0.5222881557085213,0.6418528673939676,0.27529995862639633,0.6875224387218904,1821,3.8456891817682592,263,Mean detected delay excludes censored episodes; not an unbiased mean delay.

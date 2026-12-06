@@ -1,0 +1,136 @@
+{
+  "preset": "smoke",
+  "engine": "pyroomacoustics",
+  "version": "0.10.1",
+  "python": "3.12.14",
+  "order": 3,
+  "fs": 16000,
+  "window_seconds": 0.5,
+  "microphones": 6,
+  "array_radius_m": 0.05,
+  "source_attack_db": 6,
+  "absorption": 0.3,
+  "conditions": [
+    {
+      "attack": "random",
+      "s": 90,
+      "p": 0.75
+    },
+    {
+      "attack": "coherent",
+      "s": 90,
+      "p": 0.75
+    }
+  ],
+  "splits": {
+    "calibration": [
+      {
+        "seed": 51000,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 51001,
+        "walls": 1,
+        "plan_id": "ca41842a41d5"
+      },
+      {
+        "seed": 51002,
+        "walls": 2,
+        "plan_id": "85ca6c263681"
+      },
+      {
+        "seed": 51003,
+        "walls": 3,
+        "plan_id": "6cec18afd1d4"
+      }
+    ],
+    "tuning": [
+      {
+        "seed": 61000,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 61001,
+        "walls": 1,
+        "plan_id": "fcdb73671e18"
+      },
+      {
+        "seed": 61002,
+        "walls": 2,
+        "plan_id": "fb2915345d59"
+      },
+      {
+        "seed": 61003,
+        "walls": 3,
+        "plan_id": "02935b86ebc0"
+      }
+    ],
+    "test": [
+      {
+        "seed": 71000,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71001,
+        "walls": 1,
+        "plan_id": "dec0dcf85d5c"
+      },
+      {
+        "seed": 71002,
+        "walls": 2,
+        "plan_id": "7b340483df52"
+      },
+      {
+        "seed": 71003,
+        "walls": 3,
+        "plan_id": "a26ade11a2bd"
+      }
+    ]
+  },
+  "n_calibration": 4,
+  "n_tuning": 4,
+  "n_test": 4,
+  "audio": [
+    {
+      "file": "data/audio/p225_001.wav",
+      "sha256": "1be58fbc5c248e05c1085d1b2c68bdb711a7c7151e867d883c44f2f1ec53fd3b",
+      "seconds": 1.6254375
+    },
+    {
+      "file": "data/audio/p226_005.wav",
+      "sha256": "34fd2159e492519db3f44edfa59e0a7aa4342993f7e3bfa25236c3be4bdb07fa",
+      "seconds": 7.5465
+    },
+    {
+      "file": "data/audio/p229_003.wav",
+      "sha256": "81876c0d784c603502e91502a392976979e6181e873c5aceeaeb11699167b8a4",
+      "seconds": 5.61925
+    },
+    {
+      "file": "data/audio/p252_003.wav",
+      "sha256": "50645c0a203d2fe134cf3f8170996444ec7a0a235bba04691d5c5fc9e01db86c",
+      "seconds": 6.130125
+    }
+  ],
+  "limitations": [
+    "2D specular image-source acoustics; no diffraction/transmission",
+    "Small VCTK sample subset; not speaker-held-out",
+    "No-wall canonical geometry shared across splits; start/target seeds differ",
+    "Strongest visible image of energy-dominant source defines arriving direction",
+    "Finite reflection order may produce no path; handled as no estimate"
+  ],
+  "code_sha256": {
+    "fogsearch/grid.py": "36c04d46f705d5f637f85438f3dd7ffc8d8c43dfb85cb3e31945336faf58a0ac",
+    "fogsearch/benchmark.py": "c6a9009ca2393ae0deda901737b3b05816202ea9b7e39c67c51b4bed2b967f95",
+    "fogsearch/audio_experiment.py": "71d2a75f36d468c5ecd33b589725f5c519eef3be3c2b1f501c14eb2466894ae9",
+    "fogsearch/__init__.py": "10119717735bd8d91e68f67234a97c0a512510469feca454b1cae163e8f661bb",
+    "fogsearch/audio_search.py": "783b5086d4393ad57d6dbbb9ec1fa96af9db29486794c471455c2c9f7154d727",
+    "fogsearch/acoustics.py": "32d4d24a109d6cef2b2acbf7df6a2c6cedcdbc4845fbb4ad2eb46811f3f80648",
+    "fogsearch/audio_reporting.py": "f8fd43e202895059119c148bb9351acb6b9b0b7b2a64c0e886ce39dd176765cc",
+    "fogsearch/reporting.py": "e090de31b858d7464af71a598abf53b527596f03be10ae54d32bbca949a425a7"
+  },
+  "runtime_seconds": 5.395724058151245
+}

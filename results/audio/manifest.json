@@ -1,0 +1,566 @@
+{
+  "preset": "quick",
+  "engine": "pyroomacoustics",
+  "version": "0.10.1",
+  "python": "3.12.14",
+  "order": 3,
+  "fs": 16000,
+  "window_seconds": 0.5,
+  "microphones": 6,
+  "array_radius_m": 0.05,
+  "source_attack_db": 6,
+  "absorption": 0.3,
+  "conditions": [
+    {
+      "attack": "random",
+      "s": 45,
+      "p": 0.25
+    },
+    {
+      "attack": "random",
+      "s": 45,
+      "p": 0.5
+    },
+    {
+      "attack": "random",
+      "s": 45,
+      "p": 0.75
+    },
+    {
+      "attack": "random",
+      "s": 45,
+      "p": 1.0
+    },
+    {
+      "attack": "random",
+      "s": 90,
+      "p": 0.25
+    },
+    {
+      "attack": "random",
+      "s": 90,
+      "p": 0.5
+    },
+    {
+      "attack": "random",
+      "s": 90,
+      "p": 0.75
+    },
+    {
+      "attack": "random",
+      "s": 90,
+      "p": 1.0
+    },
+    {
+      "attack": "random",
+      "s": 180,
+      "p": 0.25
+    },
+    {
+      "attack": "random",
+      "s": 180,
+      "p": 0.5
+    },
+    {
+      "attack": "random",
+      "s": 180,
+      "p": 0.75
+    },
+    {
+      "attack": "random",
+      "s": 180,
+      "p": 1.0
+    },
+    {
+      "attack": "coherent",
+      "s": 45,
+      "p": 0.25
+    },
+    {
+      "attack": "coherent",
+      "s": 45,
+      "p": 0.5
+    },
+    {
+      "attack": "coherent",
+      "s": 45,
+      "p": 0.75
+    },
+    {
+      "attack": "coherent",
+      "s": 45,
+      "p": 1.0
+    },
+    {
+      "attack": "coherent",
+      "s": 90,
+      "p": 0.25
+    },
+    {
+      "attack": "coherent",
+      "s": 90,
+      "p": 0.5
+    },
+    {
+      "attack": "coherent",
+      "s": 90,
+      "p": 0.75
+    },
+    {
+      "attack": "coherent",
+      "s": 90,
+      "p": 1.0
+    },
+    {
+      "attack": "coherent",
+      "s": 180,
+      "p": 0.25
+    },
+    {
+      "attack": "coherent",
+      "s": 180,
+      "p": 0.5
+    },
+    {
+      "attack": "coherent",
+      "s": 180,
+      "p": 0.75
+    },
+    {
+      "attack": "coherent",
+      "s": 180,
+      "p": 1.0
+    }
+  ],
+  "splits": {
+    "calibration": [
+      {
+        "seed": 51000,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 51001,
+        "walls": 1,
+        "plan_id": "ca41842a41d5"
+      },
+      {
+        "seed": 51002,
+        "walls": 2,
+        "plan_id": "85ca6c263681"
+      },
+      {
+        "seed": 51003,
+        "walls": 3,
+        "plan_id": "6cec18afd1d4"
+      },
+      {
+        "seed": 51004,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 51005,
+        "walls": 1,
+        "plan_id": "8a359765a084"
+      },
+      {
+        "seed": 51006,
+        "walls": 2,
+        "plan_id": "691d2c8f8972"
+      },
+      {
+        "seed": 51007,
+        "walls": 3,
+        "plan_id": "fa4ab3092d8a"
+      },
+      {
+        "seed": 51008,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 51009,
+        "walls": 1,
+        "plan_id": "2e043b24f0df"
+      },
+      {
+        "seed": 51010,
+        "walls": 2,
+        "plan_id": "fa5478194b50"
+      },
+      {
+        "seed": 51011,
+        "walls": 3,
+        "plan_id": "f4e705632f00"
+      }
+    ],
+    "tuning": [
+      {
+        "seed": 61000,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 61001,
+        "walls": 1,
+        "plan_id": "fcdb73671e18"
+      },
+      {
+        "seed": 61002,
+        "walls": 2,
+        "plan_id": "fb2915345d59"
+      },
+      {
+        "seed": 61003,
+        "walls": 3,
+        "plan_id": "02935b86ebc0"
+      },
+      {
+        "seed": 61004,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 61005,
+        "walls": 1,
+        "plan_id": "ec8be01025b5"
+      },
+      {
+        "seed": 61006,
+        "walls": 2,
+        "plan_id": "f7c36d381006"
+      },
+      {
+        "seed": 61007,
+        "walls": 3,
+        "plan_id": "d83dcef35493"
+      },
+      {
+        "seed": 61008,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 61010,
+        "walls": 1,
+        "plan_id": "ce5ddae4abaf"
+      },
+      {
+        "seed": 61011,
+        "walls": 2,
+        "plan_id": "9ba0daca360f"
+      },
+      {
+        "seed": 61012,
+        "walls": 3,
+        "plan_id": "a0d2e2321a3e"
+      }
+    ],
+    "test": [
+      {
+        "seed": 71000,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71001,
+        "walls": 1,
+        "plan_id": "dec0dcf85d5c"
+      },
+      {
+        "seed": 71002,
+        "walls": 2,
+        "plan_id": "7b340483df52"
+      },
+      {
+        "seed": 71003,
+        "walls": 3,
+        "plan_id": "a26ade11a2bd"
+      },
+      {
+        "seed": 71004,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71005,
+        "walls": 1,
+        "plan_id": "946a4c697a89"
+      },
+      {
+        "seed": 71006,
+        "walls": 2,
+        "plan_id": "f81bcd086dec"
+      },
+      {
+        "seed": 71007,
+        "walls": 3,
+        "plan_id": "5a843b86efbe"
+      },
+      {
+        "seed": 71008,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71009,
+        "walls": 1,
+        "plan_id": "1647639de7f0"
+      },
+      {
+        "seed": 71010,
+        "walls": 2,
+        "plan_id": "e09179a80a84"
+      },
+      {
+        "seed": 71011,
+        "walls": 3,
+        "plan_id": "d0dc3138c834"
+      },
+      {
+        "seed": 71012,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71013,
+        "walls": 1,
+        "plan_id": "1526cb4fec1b"
+      },
+      {
+        "seed": 71014,
+        "walls": 2,
+        "plan_id": "4c7de8c277f6"
+      },
+      {
+        "seed": 71015,
+        "walls": 3,
+        "plan_id": "d148e24e4441"
+      },
+      {
+        "seed": 71016,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71017,
+        "walls": 1,
+        "plan_id": "a29ec8ed5754"
+      },
+      {
+        "seed": 71018,
+        "walls": 2,
+        "plan_id": "19a67577c0f3"
+      },
+      {
+        "seed": 71019,
+        "walls": 3,
+        "plan_id": "a98eed828504"
+      },
+      {
+        "seed": 71020,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71021,
+        "walls": 1,
+        "plan_id": "1142e9cda409"
+      },
+      {
+        "seed": 71022,
+        "walls": 2,
+        "plan_id": "5262df6819a8"
+      },
+      {
+        "seed": 71023,
+        "walls": 3,
+        "plan_id": "cfa5b81137ba"
+      },
+      {
+        "seed": 71024,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71025,
+        "walls": 1,
+        "plan_id": "c0ebc66a4e41"
+      },
+      {
+        "seed": 71026,
+        "walls": 2,
+        "plan_id": "f1e43ec202a3"
+      },
+      {
+        "seed": 71027,
+        "walls": 3,
+        "plan_id": "ca07f15fbaae"
+      },
+      {
+        "seed": 71028,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71029,
+        "walls": 1,
+        "plan_id": "f0f20d34cc3f"
+      },
+      {
+        "seed": 71030,
+        "walls": 2,
+        "plan_id": "72975c058fdd"
+      },
+      {
+        "seed": 71031,
+        "walls": 3,
+        "plan_id": "841a173cad99"
+      },
+      {
+        "seed": 71032,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71033,
+        "walls": 1,
+        "plan_id": "5d1ac94fa8d5"
+      },
+      {
+        "seed": 71034,
+        "walls": 2,
+        "plan_id": "6136001ecf9b"
+      },
+      {
+        "seed": 71035,
+        "walls": 3,
+        "plan_id": "c903575f67d9"
+      },
+      {
+        "seed": 71036,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71037,
+        "walls": 1,
+        "plan_id": "0161fda41933"
+      },
+      {
+        "seed": 71038,
+        "walls": 2,
+        "plan_id": "33f23623916f"
+      },
+      {
+        "seed": 71039,
+        "walls": 3,
+        "plan_id": "a32780d02b66"
+      },
+      {
+        "seed": 71040,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71041,
+        "walls": 1,
+        "plan_id": "32e77cef4152"
+      },
+      {
+        "seed": 71042,
+        "walls": 2,
+        "plan_id": "67d8f89fb1ef"
+      },
+      {
+        "seed": 71043,
+        "walls": 3,
+        "plan_id": "4031d320be30"
+      },
+      {
+        "seed": 71044,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71046,
+        "walls": 1,
+        "plan_id": "343e6f56dbc9"
+      },
+      {
+        "seed": 71047,
+        "walls": 2,
+        "plan_id": "56521a9aa1fb"
+      },
+      {
+        "seed": 71048,
+        "walls": 3,
+        "plan_id": "2c88a7d43332"
+      },
+      {
+        "seed": 71049,
+        "walls": 0,
+        "plan_id": "81c611f35bff"
+      },
+      {
+        "seed": 71050,
+        "walls": 1,
+        "plan_id": "b420abe86301"
+      },
+      {
+        "seed": 71051,
+        "walls": 2,
+        "plan_id": "a410159a1508"
+      },
+      {
+        "seed": 71052,
+        "walls": 3,
+        "plan_id": "b24324bd3d79"
+      }
+    ]
+  },
+  "n_calibration": 12,
+  "n_tuning": 12,
+  "n_test": 52,
+  "audio": [
+    {
+      "file": "data/audio/p225_001.wav",
+      "sha256": "1be58fbc5c248e05c1085d1b2c68bdb711a7c7151e867d883c44f2f1ec53fd3b",
+      "seconds": 1.6254375
+    },
+    {
+      "file": "data/audio/p226_005.wav",
+      "sha256": "34fd2159e492519db3f44edfa59e0a7aa4342993f7e3bfa25236c3be4bdb07fa",
+      "seconds": 7.5465
+    },
+    {
+      "file": "data/audio/p229_003.wav",
+      "sha256": "81876c0d784c603502e91502a392976979e6181e873c5aceeaeb11699167b8a4",
+      "seconds": 5.61925
+    },
+    {
+      "file": "data/audio/p252_003.wav",
+      "sha256": "50645c0a203d2fe134cf3f8170996444ec7a0a235bba04691d5c5fc9e01db86c",
+      "seconds": 6.130125
+    }
+  ],
+  "limitations": [
+    "2D specular image-source acoustics; no diffraction/transmission",
+    "Small VCTK sample subset; not speaker-held-out",
+    "No-wall canonical geometry shared across splits; start/target seeds differ",
+    "Strongest visible image of energy-dominant source defines arriving direction",
+    "Finite reflection order may produce no path; handled as no estimate"
+  ],
+  "code_sha256": {
+    "fogsearch/grid.py": "36c04d46f705d5f637f85438f3dd7ffc8d8c43dfb85cb3e31945336faf58a0ac",
+    "fogsearch/benchmark.py": "c6a9009ca2393ae0deda901737b3b05816202ea9b7e39c67c51b4bed2b967f95",
+    "fogsearch/audio_experiment.py": "71d2a75f36d468c5ecd33b589725f5c519eef3be3c2b1f501c14eb2466894ae9",
+    "fogsearch/__init__.py": "10119717735bd8d91e68f67234a97c0a512510469feca454b1cae163e8f661bb",
+    "fogsearch/audio_search.py": "783b5086d4393ad57d6dbbb9ec1fa96af9db29486794c471455c2c9f7154d727",
+    "fogsearch/acoustics.py": "32d4d24a109d6cef2b2acbf7df6a2c6cedcdbc4845fbb4ad2eb46811f3f80648",
+    "fogsearch/audio_reporting.py": "f8fd43e202895059119c148bb9351acb6b9b0b7b2a64c0e886ce39dd176765cc",
+    "fogsearch/reporting.py": "e090de31b858d7464af71a598abf53b527596f03be10ae54d32bbca949a425a7"
+  },
+  "runtime_seconds": 79.25660490989685
+}

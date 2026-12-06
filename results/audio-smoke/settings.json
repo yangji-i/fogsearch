@@ -1,0 +1,15 @@
+{
+  "thresholds": {
+    "temporal": 0.4207722202591256,
+    "map": 0.6096488427719156
+  },
+  "trusts": {
+    "random:90:0.75": 0.25,
+    "coherent:90:0.75": 0.25,
+    "coherent:90:0.75|straight": 0.25,
+    "coherent:90:0.75|arriving": 0.25,
+    "honest:90:0.75": 0.25,
+    "honest:90:0.75|straight": 0.25,
+    "honest:90:0.75|arriving": 1.0
+  }
+}

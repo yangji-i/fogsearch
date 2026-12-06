@@ -1,0 +1,37 @@
+{
+  "preset": "smoke",
+  "synthetic": true,
+  "n_calibration": 4,
+  "n_tuning": 4,
+  "n_test": 8,
+  "limit": 80,
+  "splits": {
+    "calibration": [
+      10000,
+      10001,
+      10002,
+      10003
+    ],
+    "tuning": [
+      20000,
+      20001,
+      20002,
+      20003
+    ],
+    "test": [
+      30000,
+      30001,
+      30002,
+      30003,
+      30004,
+      30005,
+      30006,
+      30007
+    ]
+  },
+  "numpy": "2.5.5",
+  "python": "3.12.14",
+  "source_sha256": "c6a9009ca2393ae0deda901737b3b05816202ea9b7e39c67c51b4bed2b967f95",
+  "warning": "No physical inner-wall acoustics or real speech; H3/H4 are synthetic sensitivity controls.",
+  "runtime_seconds": 5.3
+}
