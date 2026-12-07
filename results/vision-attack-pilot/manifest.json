@@ -1,0 +1,40 @@
+{
+  "status": "exploratory pilot; not part of the pre-specified hypothesis family",
+  "reuses": "results/audio-full-mixture",
+  "n_test": 200,
+  "attacks": [
+    "audio",
+    "camouflage",
+    "fake_empty",
+    "map_fool",
+    "lure_hide"
+  ],
+  "strengths": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "policies": [
+    "blind",
+    "fixed",
+    "temporal",
+    "map",
+    "both",
+    "perfect"
+  ],
+  "decoy_offset_deg": 180,
+  "cone_deg": 15,
+  "runtime_seconds": 1277.8936109542847,
+  "code_sha256": {
+    "/home/user/fogsearch/tools/vision_attack_pilot.py": "41b01516bf72f45d299b54af8b9de5752f15db1d06cdbc33ccf77b058ce625bd",
+    "fogsearch/__init__.py": "10119717735bd8d91e68f67234a97c0a512510469feca454b1cae163e8f661bb",
+    "fogsearch/acoustics.py": "32d4d24a109d6cef2b2acbf7df6a2c6cedcdbc4845fbb4ad2eb46811f3f80648",
+    "fogsearch/audio_experiment.py": "863a9c6861dda3580539f6f9a3f635e7b276a91aa533ba03572dbab4e5ef94b2",
+    "fogsearch/audio_reporting.py": "f8fd43e202895059119c148bb9351acb6b9b0b7b2a64c0e886ce39dd176765cc",
+    "fogsearch/audio_search.py": "396525515929bd3afcda95f56580a0b3e49bca75e4c04b1d96784b03e18ac82f",
+    "fogsearch/benchmark.py": "c6a9009ca2393ae0deda901737b3b05816202ea9b7e39c67c51b4bed2b967f95",
+    "fogsearch/grid.py": "36c04d46f705d5f637f85438f3dd7ffc8d8c43dfb85cb3e31945336faf58a0ac",
+    "fogsearch/reporting.py": "e090de31b858d7464af71a598abf53b527596f03be10ae54d32bbca949a425a7"
+  }
+}

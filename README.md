@@ -127,11 +127,13 @@ fogsearch/
 │   ├── verify_audio_results.py  ← 检查结果文件完整、数字能对上、代码没被改过
 │   ├── analyze_matched_controls.py ← 补充分析（相同误报率下比较检查器等）
 │   ├── render_results.py        ← 从已有 CSV 重新画图（不重跑实验）
+│   ├── vision_attack_pilot.py   ← 探索性试验：视觉攻击、视觉+声音联合攻击
 │   └── audit_audio.py           ← 旧版音频表审计（历史）
 ├── tests/                       ← 单元测试
 ├── data/audio/                  ← 4 段真人语音（VCTK 样本），来源见该目录 README
 ├── results/
 │   ├── audio-full-mixture/      ← ★ 当前主结果（200 张测试地图）
+│   ├── vision-attack-pilot/     ← 探索性：视觉/联合攻击（同样 200 张测试地图）
 │   ├── audio-full/              ← 旧版 λ 的同规模结果，仅作对照
 │   ├── audio/                   ← 52 张测试地图的版本
 │   ├── audio-smoke/             ← 流程检查，不用于结论
