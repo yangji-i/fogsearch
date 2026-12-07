@@ -41,10 +41,13 @@ Proposal 原文：[`proposal/7000_final_proposal.pdf`](proposal/7000_final_propo
 | 听机器人实际听到的混合声音 | [`results/audio_validation/listen_mixture.wav`](results/audio_validation/listen_mixture.wav) |
 | 对照：真人原声 / 假声原声 | [`target_original.wav`](results/audio_validation/target_original.wav) / [`decoy_original.wav`](results/audio_validation/decoy_original.wav) |
 | 结果怎么讲（中文解读） | [`docs/RESULTS_INTERPRETATION_ZH.md`](docs/RESULTS_INTERPRETATION_ZH.md) |
+| 最终报告（英文） | [`report/FogSearch_final_report.pdf`](report/FogSearch_final_report.pdf)（原文 [`.md`](report/FogSearch_final_report.md)） |
+| ★ 最终展示（英文，19 页，含逐页演讲稿） | `FogSearch Final presentation.pptx` |
+| 简版 slides（12 页） | `FogSearch 中文 presentation.pptx` / `FogSearch English presentation.pptx` |
 
 ### 1.2 安装
 
-需要 **Python 3.12**（3.10–3.12 应该都可以；pyroomacoustics 对太新的 Python 可能没有预编译包）。
+推荐 **Python 3.12**（正式结果用 3.12 生成）；3.13 也已测试过：安装依赖、15 个单元测试和 `verify_audio_results` 都能通过。更新的 Python 版本 pyroomacoustics 可能还没有预编译包。
 
 **macOS / Linux：**
 
@@ -135,6 +138,8 @@ fogsearch/
 │   ├── audio_validation/        ← 声学验证结果和 WAV
 │   └── synthetic/               ← 早期非音频实验，不用于当前结论
 ├── docs/                        ← 中文说明、slides / report 提纲
+├── report/                      ← ★ 最终报告（英文 Markdown + PDF）
+├── FogSearch 中文 presentation.pptx / FogSearch English presentation.pptx ← 展示 slides
 ├── proposal/                    ← Proposal PDF
 └── archive/                     ← 历史代码，不再使用
 ```
@@ -338,7 +343,7 @@ fogsearch/
 ### 5.3 用 Python 读结果的例子
 
 ```python
-# 需要先 pip install pandas（不在 requirements.txt 里）
+# pandas 已列在 requirements.txt 里（只用于分析，跑实验不需要）
 import pandas as pd
 R = 'results/audio-full-mixture/'
 
@@ -387,6 +392,7 @@ print(steps.groupby('walls')['error'].median())   # 墙越多，方向误差越�
    旧版结果保留在 `results/audio-full/`；λ = 1 的机器人（fixed、map、both 等）两版结果完全相同，变的只有 tuned。
 2. **语音数据**：只用了 4 段 VCTK 样本，不是完整数据集，也没有用 FSD50K。
 3. **H1a 的误差匹配**是近似的（同一张地图上，平均误差相差 15° 以内的配对）。
+4. **可选的视觉-语言模型小实验没有做**（proposal 附录 A 写明它不属于主研究）。报告里已说明。
 
 ---
 

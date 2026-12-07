@@ -45,6 +45,9 @@
 
 ## 可选扩展的位置
 
+proposal 附录 A 的可选视觉-语言模型小实验（给 VLM 俯视地图和声音方向，判断是否相信）没有做；proposal 写明它不属于主研究，最终报告第 8 节已说明。
+
+
 之前的 range/合成方向研究已经降为历史/可选扩展，不影响 audio 主线。结果在 `results/synthetic/`，旧文档在 `archive/synthetic_docs/`。本轮没有靠添加 range 来替代 proposal。
 
 
