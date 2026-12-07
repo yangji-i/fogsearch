@@ -1,5 +1,5 @@
 # FogSearch Final Presentation — Speaker Script (English, plain-language version)
-Matches `FogSearch Final presentation.pptx` slide by slide; the same text is in each slide's speaker notes. Written for an audience with no background: no jargon, everyday analogies, and only one or two key numbers per slide. Statistical detail is in the Q&A section at the end. Main talk: slides 1–20, about 13–14 minutes. Slides 21–23 are backup.
+Matches `FogSearch Final presentation.pptx` slide by slide; the same text is in each slide's speaker notes. Written for an audience with no background: no jargon, everyday analogies, and only one or two key numbers per slide. Statistical detail is in the Q&A section at the end. Main talk: slides 1–22, about 15–16 minutes. Slides 23–25 are backup.
 
 ## Slide 1 · Title
 *≈ 30 s*
@@ -91,27 +91,37 @@ So when the robot gets fooled, what goes wrong: its ears, or its judgment? We te
 
 Here is how our predictions did. Most held up: honest sound helps, strong attacks reverse that, tuning the trust dial helps, and the map check beats the time check. The wall prediction was half right. Two predictions failed: the fixed decoy was not worse than the random one, and streaks of errors were not worse than random errors. We think the failures teach us something too: what matters most is how much the robot trusts each sound.
 
-## Slide 19 · Conclusion
+## Slide 19 · Extra: fooling the eyes too
+*≈ 65 s*
+
+Our professor asked: what if the attacker fools the eyes too? So we ran an extra, exploratory test on the same two hundred maps. This chart works like before: higher means listening saves more steps, and zero means no attack. The first two panels fool only the eyes. Either the person is camouflaged, or the camera is fed fake 'empty room' views. Here listening becomes even more valuable, saving up to twenty-three steps instead of ten. When you cannot trust your eyes, your ears matter more. The third panel is the sneaky one. The attacker fakes 'empty' views exactly in the direction of the real person, and plays a fake voice. Now the map check thinks the true sound points at an empty area, and throws it away. The last panel lures the robot away and hides the person at the same time. In every case, the perfect lie detector, the green dotted line, still stays above zero.
+
+## Slide 20 · Extra: three lessons
+*≈ 55 s*
+
+Three lessons from this extra test. One: when the eyes are fooled, the ears come to the rescue. With fake empty rooms, a robot that does not listen finds the person only seventy percent of the time; a robot that listens still finds them ninety-six percent of the time. Two: a lie detector can be turned against you. When the attacker also fakes the map, the map check throws away about half of the true sounds, up from eight percent. At a weak attack, the robot with the map check does even worse than the robot that trusts everything. Three: telling real from fake is still the key. A perfect lie detector saves steps under every attack we tried. Remember, this was a quick exploratory test, and this attacker knows where the person is.
+
+## Slide 21 · Conclusion
 *≈ 40 s*
 
 To wrap up. Listening helps a lot, even through walls. But believing every sound can make a robot worse than ignoring sound altogether. The fix is not to stop listening, but to believe each sound only partly. The robot's own eyes make a good lie detector, but only for places it has already seen. And most mistakes come from judgment, not from hearing. Our limits: this is a two-dimensional computer simulation, with only four voice recordings, and our tuned robot knew the attack in advance. Next, we would like a robot that adjusts its own trust on the fly, and tests with real recordings.
 
-## Slide 20 · Thank you
+## Slide 22 · Thank you
 *≈ 5 s*
 
 Thank you! We are happy to take questions.
 
-## Slide 21 (backup) · Appendix: since the project update
+## Slide 23 (backup) · Appendix: since the project update
 *≈ 35 s*
 
 This backup slide shows what we changed since our project update. The biggest change is the sound: we now use real recorded speech and walls that really block sound, instead of made-up noise. We also tune the trust dial on separate practice maps, and we changed how trust works so that partial trust actually changes the robot's behavior. Two things we did not change: a flagged sound is still ignored completely, and the time check still looks at the last four sounds together.
 
-## Slide 22 (backup) · Appendix: limitations
+## Slide 24 (backup) · Appendix: limitations
 *≈ 30 s*
 
 Backup slide, in case someone asks about limitations. The sound simulation is two-dimensional and simplified: sound does not bend around corners or pass through walls, so some spots are completely silent. We used only four voice recordings. The tuned robot knew the attack in advance, and its best dial setting jumps around between similar attacks. And only our four main predictions were checked with the stricter statistics; the rest of the chart is exploratory.
 
-## Slide 23 (backup) · Appendix: references
+## Slide 25 (backup) · Appendix: references
 *≈ 15 s*
 
 These are the main references, in case anyone wants to follow up: earlier work on robots that navigate by sound, attacks on sensors and multimodal models, and the tools we used to simulate sound.
