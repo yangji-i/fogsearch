@@ -1,0 +1,263 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,top=0.8in,bottom=0.8in,left=0.75in,right=0.75in,columnsep=0.25in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage{amsmath,graphicx,booktabs,url}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-1.6ex plus -.4ex}{.7ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.2ex plus -.3ex}{.4ex}{\normalfont\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{.6ex plus .2ex}{-.6em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlength{\textfloatsep}{8pt plus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt}
+\setlength{\floatsep}{8pt plus 2pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+
+\title{\vspace{-2.2em}\textbf{When Should a Search Agent Stop Trusting Audio?}\vspace{-.4em}}
+\author{Xiao Feng \quad Yang Ji\\ University of Pennsylvania\vspace{-.6em}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Search agents can use sound to find a person they cannot see, yet sound is easy to fake. We examine when audio helps a search agent, when it becomes harmful, and whether vision can be used to detect false audio. Our agent searches a simulated room with walls, sees only nearby cells, and estimates sound direction from speech recorded by six simulated microphones. An attacker plays a second, louder voice from another location. Across 200 test layouts, honest audio reduced search time from 22.9 to 13.0 steps. Under attack, an agent with full trust in audio was slower on average than an agent without audio in 11 of 24 settings. Tuning the trust weight for each attack setting saved 7.7 steps relative to full trust. A check based on the agent's map detected 55\% of false directions in areas it had already seen, whereas a check based on time detected only 28\%. In the attack we examined in detail, most of the added cost came from trusting the wrong voice, not from errors in direction estimation. Reliable search thus depends on how much an agent trusts what it hears, as well as on how well it hears.
+\end{abstract}
+
+\section{Introduction}
+
+Search robots often work in places where vision is limited, such as smoke-filled rooms or spaces divided by walls. In these settings, a voice may be the first sign of a person. This makes audio useful, but it also makes audio a target. An attacker with a loudspeaker can play a false voice and lead the robot away from the person.
+
+This risk reflects a broader problem in multimodal systems. Combining several sensors is usually expected to improve performance. However, this benefit depends on each sensor being reliable. When one sensor is misleading, an agent that continues to trust it can perform worse than an agent that never used it.
+
+We study this problem through two questions. \textbf{RQ1:} When does listening make search slower than not listening? \textbf{RQ2:} Can an agent use what it has seen to detect false audio?
+
+We introduce a search task in which trust in audio is an explicit parameter. Prior work has largely trained navigation policies end to end, which makes it difficult to see how much a policy relies on sound. Our agent follows a fixed search rule, so we can vary trust directly and examine where it fails.
+
+This paper makes three contributions. First, we identify when audio shifts from helpful to harmful across 24 attack settings. Second, we compare two ways of detecting false audio, one based on consistency over time and one based on the agent's own map. Third, we separate errors in hearing from errors in trust, and show that trust accounts for most of the added cost in the attack we examine.
+
+\section{Related Work}
+
+\paragraph{Audio-visual navigation.} SoundSpaces \cite{chen2020soundspaces,chen2022soundspaces2} provides realistic 3D environments in which agents navigate toward a sound. Later work extends this setting to moving targets and distracting sounds \cite{younes2023catch}. Yu et al.\ \cite{yu2022sound} train an agent together with a sound attacker to improve navigation in noisy scenes. These studies focus on learning better policies. We ask a different question: how much an agent should trust audio when the sound may be false.
+
+\paragraph{Attacks on sensors.} Combining sensors does not always protect a system. Shen et al.\ \cite{shen2020drift} show that GPS spoofing can mislead a self-driving system that uses several sensors. Hussain et al.\ \cite{hussain2026soundbreak} likewise show that audio changes alone can cause failures in models that use audio, video, and text. Related work studies reinforcement learning agents whose observations are changed by an attacker \cite{zhang2020robust}. These findings motivate our focus on a single misleading sense. We examine a physical attack, in which a second voice plays in the same room, and test whether vision can be used to check audio.
+
+\section{Method}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_task.pdf}
+\caption{One test layout, full trust in audio. The agent starts at the circle and looks for the person (star). Dark cells are walls. Left: honest audio. Right: a fixed decoy (cross, $s=90^\circ$) plays with probability .75. Without audio, the agent needs 27 steps here.}
+\label{fig:task}
+\end{figure}
+
+\subsection{Task}
+The environment is a $12\times12$ grid with 0.5\,m cells and zero to three inner walls, each with a door. The agent knows the location of the walls but not of the person. It sees cells within a distance of two, and walls block its view. The agent moves one cell per step. A search ends when the agent sees the person, or after 80 steps. Figure~\ref{fig:task} shows an example.
+
+\subsection{From Speech to Direction}
+We compute each direction from simulated recordings rather than adding random noise to the true direction. Each step uses 0.5\,s of speech from one of four VCTK recordings \cite{vctk}. We simulate how this speech travels through the room using Pyroomacoustics \cite{scheibler2018pyroom} and the image-source method \cite{allen1979image}, with up to three reflections. Walls both reflect sound and block the direct path. Six microphones on the robot record the result, and SRP-PHAT \cite{dibiase2000} estimates the direction. When the sound is too weak, the agent receives no direction for that step.
+
+We first validated this process on 105 positions. With a clear path, the median error was $1.8^\circ$. With a wall in between, 17 of 45 positions had no sound path, and the median error for the audible positions was $59^\circ$. Walls are therefore a source of error even without an attacker.
+
+\subsection{Attacks}
+At each step, the attacker plays a decoy voice with probability $p$. The decoy uses a different speaker and is 6\,dB louder than the person at the source. The person's voice is always present. The decoy is placed at about the same distance from the agent as the person, but $s$ degrees away in direction.
+
+We compare two types of decoy. A \textit{random} decoy is placed again at each attacked step, on a random side. A \textit{fixed} decoy is placed once and remains there. We vary $s\in\{45^\circ,90^\circ,180^\circ\}$ and $p\in\{.25,.5,.75,1\}$, yielding 24 attack settings. We define a step as \textit{fooled} when the estimated direction is closer to the decoy than to the person.
+
+\subsection{Search Agent}
+The agent maintains a belief $b(c)$ over cells. Cells that it has seen to be empty receive zero belief. When the agent hears direction $z$, it updates the remaining cells:
+\begin{equation}
+b(c)\;\propto\; b(c)\left[\lambda\,\mathcal{N}\!\left(z-\theta_c;\,0,\sigma_c^2\right)+\frac{1-\lambda}{2\pi}\right]
+\label{eq:belief}
+\end{equation}
+where $\theta_c$ is the direction from the agent to cell $c$. The width $\sigma_c$ is $6.3^\circ$ when the agent has a clear line to $c$ and $84.6^\circ$ when a wall is in between. Both values were measured on separate layouts. The agent then moves one step toward the cell with the largest $b(c)/(d(c)+1)$, where $d(c)$ is the walking distance.
+
+The trust weight $\lambda$ captures how likely the agent considers a direction to be real. At $\lambda=1$ the agent fully trusts audio, and at $\lambda=0$ it ignores audio. We initially raised the likelihood to the power $\lambda$, but values between 0 and 1 then produced nearly the same paths. The mixture in Eq.~\ref{eq:belief} instead limits how much a single false direction can affect the belief.
+
+\subsection{Checking Audio}
+We examine two checks for false audio. When a check flags a direction, the agent does not use it.
+
+The \textbf{time check} asks whether recent directions agree with each other. Because the person does not move, the last four directions should point to a common location. For each cell, we compute the mean angle error over these four directions. The check flags the new direction when even the best cell has a large error.
+
+The \textbf{map check} asks whether a direction agrees with what the agent has seen. It flags a direction when no unseen cell fits it, meaning that the sound points only to places already seen to be empty.
+
+Thresholds for both checks were set to a 5\% false alarm rate on tuning layouts without attacks.
+
+\section{Experiments}
+
+\subsection{Setup}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_results.pdf}
+\caption{Steps saved by audio as attacks become more frequent. Below zero, listening is worse than not listening. (a, b) An agent with full trust; $p=0$ is honest audio, and bands are 95\% CIs. (c) Mean over two decoy types and three angles. Tuned $\lambda$ knows the attack setting, and the perfect checker knows which steps are fooled, so both are references and not usable defenses.}
+\label{fig:results}
+\end{figure*}
+
+\paragraph{Agents.} We compare an agent without audio, an agent with full trust, and agents that use the time check, the map check, or both. We additionally include three references. The \textit{oracle} knows where the person is. The \textit{perfect checker} skips exactly the fooled steps. \textit{Tuned} $\lambda$ uses the best of eight trust values for each attack setting, selected on tuning layouts.
+
+\paragraph{Measure.} Our primary measure is the audio advantage,
+\begin{equation}
+\Delta = \text{steps without audio} - \text{steps with audio}.
+\end{equation}
+A positive $\Delta$ indicates that audio helps.
+
+\paragraph{Data and tests.} We use 40 layouts for calibration, 40 for tuning, and 200 for testing. All agents are evaluated on the same test layouts with the same attack draws, yielding 32,800 test runs. We report 95\% confidence intervals (CIs) from a bootstrap over floor plans. Four main tests were defined in advance, with Holm correction for multiple tests \cite{holm1979}. All other analyses are exploratory.
+
+\subsection{Honest Audio Reduces Search Time}
+Without an attack, audio substantially reduced search time. The agent needed 22.9 steps without audio and 13.0 steps with full trust, a saving of 9.9 steps (43\%; 95\% CI [8.1, 12.1]). For reference, the oracle needed 9.4 steps. The checks had little cost in this setting: the agent needed 13.4 steps with the time check, 12.8 with the map check, and 13.0 with both.
+
+\subsection{Frequent Attacks Make Audio Harmful}
+The benefit of audio decreased as attacks became more frequent (Figure~\ref{fig:results}a, b). With full trust, $\Delta$ was positive in all six settings at $p=.25$, but in only 2 of 12 settings at $p\geq.75$. Overall, $\Delta$ was negative in 11 of 24 settings, and the full CI was below zero in 6 of them. The largest loss occurred for a random decoy at $180^\circ$ with $p=1$. Here, the agent needed 23.3 more steps than the agent without audio and found the person in only 64.5\% of runs.
+
+We expected a fixed decoy to be more harmful than a random one, because its directions are consistent with each other. After matching runs on direction error, we found no reliable difference between the two (Table~\ref{tab:tests}).
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test & Effect & 95\% CI & Holm $p$ \\
+\midrule
+Tuned $\lambda$ beats full trust & 7.66 & [5.36, 9.24] & $<.001$ \\
+Map check beats time check & 0.35 & [0.26, 0.41] & $<.001$ \\
+Fixed decoy worse than random & 0.25 & [$-$4.47, 4.92] & .93 \\
+Real errors worse than shuffled & $-$0.52 & [$-$1.97, 0.71] & .93 \\
+\bottomrule
+\end{tabular}
+\caption{The four main tests. Effects are in steps, except for the second row, which is a difference in detection rate. The third row uses 79 matched pairs.}
+\label{tab:tests}
+\end{table}
+
+\subsection{Lower Trust Recovers Much of the Loss}
+Relative to full trust, tuned $\lambda$ saved 7.7 steps on average, and $\Delta$ remained negative in only 2 of 24 settings. Tuning never selected $\lambda=0$. Thus, on the tuning layouts, some trust in audio was always at least as good as none.
+
+However, tuning was not always reliable. For the random decoy at $90^\circ$ with $p=1$, it selected full trust, which then cost 6.7 steps on the test layouts. Many trust values performed similarly during tuning, so the selected value should be interpreted with caution.
+
+\subsection{The Map Check Detects More False Audio}
+We next compared the two checks on fooled steps where the decoy was in a place the agent had already seen. At a matched 5\% false alarm rate on the test data, the map check detected 55\% of these steps, whereas the time check detected 28\%. This advantage has a clear limit: the map check provides little help when the decoy is in a place the agent has not seen.
+
+The time check was less effective against consistent decoys. It detected 30\% of fooled steps for random decoys but only 16\% for fixed ones. It also rejected real directions during attacks. On steps without a decoy, its false alarm rate rose from about 6\% with no attack to 22--28\% under attack. One possible reason is that a false direction remains in the four-step window and makes the next real direction appear inconsistent.
+
+Combining the two checks worked better than using either one alone (Figure~\ref{fig:results}c). Averaged across all 24 settings, $\Delta$ was $-1.9$ with full trust, 0.8 with the time check, 2.0 with the map check, and 3.4 with both. The perfect checker reached 8.8. Better detection could therefore still save many steps.
+
+\subsection{Walls Make Audio Worse but More Useful}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Walls & Error & No direction & No audio & Full trust & $\Delta$ \\
+\midrule
+0 & $1.0^\circ$ & 0\% & 17.1 & 8.7 & 8.4 \\
+1 & $6.1^\circ$ & 3\% & 19.5 & 12.3 & 7.2 \\
+2 & $21.4^\circ$ & 30\% & 27.0 & 14.7 & 12.4 \\
+3 & $20.0^\circ$ & 37\% & 27.7 & 16.3 & 11.4 \\
+\bottomrule
+\end{tabular}
+\caption{Honest audio by number of walls, with 50 layouts per row. Error is the median direction error. The last three columns are in steps.}
+\label{tab:walls}
+\end{table}
+
+We expected walls to reduce the value of audio. Walls did increase direction error and the share of missing directions (Table~\ref{tab:walls}). However, audio saved more steps with two or three walls than with none. Walls also limit what the agent can see, which slowed the agent without audio even more. Thus, even a rough direction can be useful when vision is limited.
+
+We also examined whether real errors are more harmful because they repeat along a path. Replacing them with shuffled errors from the calibration data produced no reliable difference (Table~\ref{tab:tests}).
+
+\subsection{Added Cost Comes Primarily From Trust}
+To examine why the agent loses steps under attack, we focused on one setting: a fixed decoy at $90^\circ$ with $p=.75$. We changed one part of the agent at a time. To remove estimation error, we provided the true arrival direction of the louder voice. To remove the effect of walls, we provided the straight direction to that voice. To reduce trust, we replaced full trust with tuned $\lambda$. Because the order of these changes can affect the result, we report two orders.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Source of extra steps & Hearing first & Trust first \\
+\midrule
+Direction estimation & $-$1.1 & $-$1.6 \\
+Walls & 0.4 & 1.1 \\
+Too much trust & 12.0 & 11.8 \\
+Remaining & 8.4 & 8.4 \\
+\midrule
+Total over oracle & 19.7 & 19.7 \\
+\bottomrule
+\end{tabular}
+\caption{Extra steps of the agent with full trust compared with the oracle, for a fixed decoy at $90^\circ$ with $p=.75$. The columns show the two orders in which we change the parts.}
+\label{tab:decomp}
+\end{table}
+
+The agent with full trust needed 19.7 more steps than the oracle (Table~\ref{tab:decomp}). About 12 of these steps came from too much trust, and this was consistent across both orders. Direction estimation did not add steps, and walls added about one step or less. The remaining 8.4 steps include normal search and any harm from the decoy that tuned $\lambda$ does not remove. In this setting, the microphones generally identified the louder voice. The problem was that the agent trusted it.
+
+\subsection{When Vision Is Also Attacked}
+The map check assumes that vision is reliable. In an exploratory analysis on the same 200 layouts, we examined what happens when this assumption fails. In the first attack, only vision is affected: at each step, with probability $x$, a small unseen area is marked as empty. In the second, both senses are affected: with probability $x$, a random decoy plays at $180^\circ$, and unseen cells in the direction of the person are marked as empty. Here, $\Delta$ compares agents under the same attack.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& No audio & \multicolumn{3}{c}{$\Delta$} & Real sound \\
+\cmidrule(lr){3-5}
+Attack & (steps) & Full & Map & Perfect & rejected \\
+\midrule
+None & 22.9 & 9.9 & 10.0 & 9.9 & 8\% \\
+Vision, $x=1$ & 40.5 & 23.4 & 23.6 & 23.4 & 22\% \\
+Both, $x=.25$ & 45.3 & 8.6 & 5.2 & 13.3 & 49\% \\
+Both, $x=.5$ & 49.2 & 2.5 & 3.1 & 15.4 & 52\% \\
+Both, $x=.75$ & 50.8 & $-$2.9 & $-$0.8 & 11.8 & 56\% \\
+\bottomrule
+\end{tabular}
+\caption{Attacks on vision. Full, Map, and Perfect are full trust, the map check, and the perfect checker. The last column is the share of directions without a decoy that the map check rejects.}
+\label{tab:vision}
+\end{table}
+
+The two attacks had different effects (Table~\ref{tab:vision}). When only vision was attacked, audio became more valuable, and $\Delta$ increased from 9.9 to 23.4. When both senses were attacked, the map check rejected about half of the real directions, compared with 8\% without an attack. At $x=.25$, the map check saved fewer steps than full trust. Thus, a check based on vision can itself become a weakness when vision is also attacked.
+
+\section{Discussion}
+Across 24 attack settings, we find that the value of audio depends on how often it is false and on how much the agent trusts it. These findings have three implications for agents that combine several senses.
+
+\paragraph{Set trust by how often audio is false.} Full trust worked well when attacks were rare and failed when they were frequent. Ignoring audio avoids this risk, but it also gives up a large benefit. The goal is to match trust to how reliable the sound is. An agent could estimate this during the search and adjust its trust.
+
+\paragraph{Hearing well is not enough.} An agent can estimate the direction of a voice correctly and still follow the wrong voice. In the setting we examined, better direction estimation did not reduce the cost. The gap between our checks and the perfect checker likewise suggests that detecting false audio is the more promising direction.
+
+\paragraph{Use one sense to check another, with care.} The map check is useful because a false voice does not change what the agent has seen. This advantage is smaller when the decoy is in an unseen place, and it can be lost when vision is also attacked.
+
+\section{Limitations}
+We tested our agent in a 2D simulation and not on a physical robot. Sound does not bend around corners or pass through walls, so some positions may be more silent than in a real room. We also used only four speech recordings, so the results may differ for other speakers or environments.
+
+Tuned $\lambda$ requires knowledge of the attack setting, which a real robot would not have. In addition, we switched to the current form of $\lambda$ after an earlier run on the same test layouts. Tuned $\lambda$ also outperformed full trust in that run, by 4.2 steps, but the 7.7-step estimate should be confirmed on new layouts. The comparison between fixed and random decoys relies on matched runs, so it does not establish a causal effect. Finally, we designed the vision attacks ourselves and did not tune the checks for them.
+
+\section{Conclusion}
+Audio can help a search agent, but its value depends on trust. Honest audio reduced search time by 43\%, whereas frequent attacks made full trust worse than not listening in many settings. Tuned trust recovered much of this loss. Checking audio against the agent's map also helped, although a large gap to the perfect checker remained.
+
+Agents that combine several senses should therefore also be tested with one misleading sense, and not only with reliable ones. Future work should allow the agent to adjust its trust during the search and should test this approach with recordings from real rooms.
+
+\paragraph{Code.} \url{https://github.com/yangji-i/fogsearch}
+
+{\footnotesize
+\setlength{\itemsep}{0pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{allen1979image} J. B. Allen and D. A. Berkley. Image method for efficiently simulating small-room acoustics. \textit{JASA}, 65(4), 1979.
+\bibitem{chen2020soundspaces} C. Chen et al. SoundSpaces: Audio-visual navigation in 3D environments. \textit{ECCV}, 2020.
+\bibitem{chen2022soundspaces2} C. Chen et al. SoundSpaces 2.0: A simulation platform for visual-acoustic learning. \textit{NeurIPS Datasets and Benchmarks}, 2022.
+\bibitem{dibiase2000} J. H. DiBiase. \textit{A high-accuracy, low-latency technique for talker localization in reverberant environments using microphone arrays}. PhD thesis, Brown University, 2000.
+\bibitem{holm1979} S. Holm. A simple sequentially rejective multiple test procedure. \textit{Scandinavian Journal of Statistics}, 6(2), 1979.
+\bibitem{hussain2026soundbreak} A. Hussain et al. SoundBreak: A systematic study of audio-only adversarial attacks on trimodal models. \textit{ACL}, 2026.
+\bibitem{scheibler2018pyroom} R. Scheibler, E. Bezzam, and I. Dokmani\'c. Pyroomacoustics: A Python package for audio room simulation and array processing algorithms. \textit{ICASSP}, 2018.
+\bibitem{shen2020drift} J. Shen, J. Y. Won, Z. Chen, and Q. A. Chen. Drift with Devil: Security of multi-sensor fusion based localization in high-level autonomous driving under GPS spoofing. \textit{USENIX Security}, 2020.
+\bibitem{vctk} J. Yamagishi, C. Veaux, and K. MacDonald. CSTR VCTK Corpus (version 0.92). University of Edinburgh, 2019.
+\bibitem{younes2023catch} A. Younes, D. Honerkamp, T. Welschehold, and A. Valada. Catch me if you hear me: Audio-visual navigation in complex unmapped environments with moving sounds. \textit{IEEE Robotics and Automation Letters}, 2023.
+\bibitem{yu2022sound} Y. Yu et al. Sound adversarial audio-visual navigation. \textit{ICLR}, 2022.
+\bibitem{zhang2020robust} H. Zhang et al. Robust deep reinforcement learning against adversarial perturbations on state observations. \textit{NeurIPS}, 2020.
+\end{thebibliography}}
+\end{document}
